@@ -1,0 +1,15 @@
+# Core: agentic NL->query framework + semantic context engine
+databao-agent>=0.2.3
+databao-context-engine>=0.7.2
+
+# Azure Cosmos DB for NoSQL Python SDK (the data source we add support for)
+azure-cosmos>=4.15.0
+
+# Data handling
+pandas>=2.0
+tabulate>=0.9
+
+# Cloud + local LLM backends (pulled in transitively by databao-agent, pinned
+# here for clarity). Local models work via Ollama / OpenAI-compatible servers.
+langchain-openai>=1.0
+langchain-anthropic>=1.0

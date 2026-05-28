@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nl2cosmos"
+version = "0.1.0"
+description = "Natural-language to Azure Cosmos DB NoSQL, built on databao-agent and databao-context-engine."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "databao-agent>=0.2.3",
+    "databao-context-engine>=0.7.2",
+    "pandas>=2.0",
+    "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+cosmos = ["azure-cosmos>=4.15.0"]
+dev = ["pytest>=8.0", "azure-cosmos>=4.15.0"]
+
+[tool.setuptools]
+packages = ["nl2cosmos"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]
